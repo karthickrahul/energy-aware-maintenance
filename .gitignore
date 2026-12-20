@@ -1,0 +1,8 @@
+# Raw data: download from the sources in the README
+data/raw/
+
+# Python helper files
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+CLAUDE.md
