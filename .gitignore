@@ -1,5 +1,6 @@
 # Raw data: download from the sources in the README
 data/raw/
+data/processed/
 
 # Python helper files
 .venv/
