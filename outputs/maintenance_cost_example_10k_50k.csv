@@ -1,0 +1,4 @@
+strategy,cost_per_cycle,breakdowns,unused_cycles_per_engine
+Run-to-failure,242.4,100,0.0
+Preventive (every 134 cycles),77.6,1,72.4
+Predictive (margin 20 cycles),54.1,0,21.4
