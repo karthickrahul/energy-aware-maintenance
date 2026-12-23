@@ -1,0 +1,4 @@
+,energy_kWh,electricity_cost_EUR,CO2_kg,cost_saving_%,CO2_saving_%
+Naive (the order in the chart),11580.0,1276.2,3881.2,-11.0,-3.1
+Naive (average of 500 orders),11580.0,1149.6,3765.4,0.0,0.0
+Energy-aware,11580.0,667.5,3215.0,41.9,14.6
