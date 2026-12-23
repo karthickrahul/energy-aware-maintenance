@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy-aware maintenance planning</title>
+<meta name="description" content="A student project: predict when a machine will fail, then plan the week so it is serviced in time and runs when electricity is cheap and clean.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2318242b'/%3E%3Crect x='3' y='9' width='10' height='4' rx='1' fill='%23e67e41'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#play">Skip to the game</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Energy-aware maintenance</a>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#results">Results</a><a href="#play">Play</a><a href="#project">Project</a></nav>
+</div></header>
+
+<section class="hero" id="top">
+  <canvas id="heat" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>Service the machine before it breaks. Run it when power is cheap.</h1>
+    <p>A planning tool for one machine, built on Czech electricity data and simulated machine wear.</p>
+    <a class="cta" href="#play">Try to beat the planner</a>
+  </div>
+  <p class="caption">Background: every hour of 2024 in Czechia, January to December, midnight at the top. Brighter means more expensive electricity.</p>
+</section>
+
+<main>
+<section class="wrap block">
+  <h2>What problem does it solve?</h2>
+  <ul class="dash">
+    <li>Machines can break without warning, and a breakdown can cost far more than planned maintenance.</li>
+    <li>Servicing too early wastes working life that is still left in the machine.</li>
+    <li>Electricity prices change every hour, but many production plans ignore them.</li>
+  </ul>
+</section>
+
+<section class="wrap block" id="how">
+  <h2>How it works</h2>
+  <ol class="cards four">
+    <li><h3>Predict</h3><p>A machine-learning model reads the sensors and estimates the running hours left: <span id="pred"></span> for this machine.</p></li>
+    <li><h3>Protect</h3><p>The model can be too optimistic. A safety margin of <span id="margin"></span> hours means service after at most <span id="limit"></span>.</p></li>
+    <li><h3>Plan</h3><p>A solver puts power-hungry jobs into cheap, low-CO₂ hours and services the machine when power is expensive.</p></li>
+    <li><h3>Compare</h3><p>The plan is measured against the average of 500 random plans with the same jobs and the same service rule.</p></li>
+  </ol>
+</section>
+
+<section class="wrap block" id="results">
+  <h2>What it achieved</h2>
+  <div class="cards three">
+    <div><strong id="rcost"></strong><h3>lower electricity cost</h3><p>Over all 52 full weeks of 2024, against the average plan that ignores energy.</p></div>
+    <div><strong id="rco2"></strong><h3>less CO₂</h3><p>Same weeks, same jobs. Only the timing changed.</p></div>
+    <div><strong id="rmaint"></strong><h3>lower maintenance cost</h3><p>Per running cycle, against the best fixed service interval. Based on assumed example costs and simulated engines.</p></div>
+  </div>
+  <p class="note">The energy savings are a best case: the jobs are invented, all prices are known in advance, and grid fees and taxes are left out.</p>
+</section>
+
+<section class="play" id="play"><div class="wrap">
+  <h2>Beat the planner</h2>
+  <p class="lead">You run one machine for one week. Put the <b>dark, power-hungry blocks under low bars</b>, and service the machine before it breaks. Then see how close you got to my algorithm.</p>
+  <section class="hud" aria-label="Your plan so far">
+  <div class="stat"><span>Electricity</span><strong id="eur">EUR 0</strong></div>
+  <div class="stat"><span>CO₂</span><strong id="kg">0 kg</strong></div>
+  <div class="stat wear">
+    <span>Running hours before maintenance</span>
+    <div class="wearline"><strong id="ran">0</strong><div class="gauge" aria-hidden="true"><i id="gaugefill"></i><b id="gaugemark"></b></div></div>
+    <small id="risk"></small>
+  </div>
+</section>
+
+<div class="game">
+  <section class="tray" aria-label="Blocks to place">
+    <h2>To place <span id="left"></span></h2>
+    <div id="tray"></div>
+    <p class="hint">Drag a block onto the week. Or tap a block, then tap an hour. Keyboard: Enter, arrow keys, Enter.</p>
+    <button id="fill" type="button">Fill in the jobs for me</button>
+    <button id="reset" type="button">Start again</button>
+  </section>
+
+  <section class="week" aria-label="The week">
+    <div class="weekhead">
+      <h2 id="weektitle"></h2>
+      <div class="switch" role="group" aria-label="Bars show">
+        <button type="button" data-metric="price" aria-pressed="true">Price</button>
+        <button type="button" data-metric="co2" aria-pressed="false">CO₂</button>
+      </div>
+    </div>
+    <p class="scale" id="scale"></p>
+    <div id="board"></div>
+    <div class="actions">
+      <button id="run" class="primary" type="button">Run the week</button>
+      <button id="reveal" type="button" aria-pressed="false">Show the planner's solution</button>
+      <span id="msg" role="status"></span>
+    </div>
+  </section>
+</div>
+<section id="result" class="result" tabindex="-1" hidden></section>
+</div></section>
+
+<section class="wrap block" id="project">
+  <h2>The project, step by step</h2>
+  <ol class="steps">
+    <li><a href="https://github.com/karthickrahul/energy-aware-maintenance/blob/main/notebooks/01_load_data.ipynb">Check the data</a><p>The raw electricity file had broken rows at the autumn clock change. They were found and repaired.</p></li>
+    <li><a href="https://github.com/karthickrahul/energy-aware-maintenance/blob/main/notebooks/02_rul_prediction.ipynb">Predict failure</a><p>Tested on 100 simulated engines the model had never seen: wrong by 13.4 cycles on average, and often too optimistic close to failure.</p></li>
+    <li><a href="https://github.com/karthickrahul/energy-aware-maintenance/blob/main/notebooks/03_maintenance_cost.ipynb">Compare maintenance strategies</a><p>Servicing on prediction was the cheapest strategy at every breakdown cost tested, from 2 to 10 times the cost of planned maintenance.</p></li>
+    <li><a href="https://github.com/karthickrahul/energy-aware-maintenance/blob/main/notebooks/04_energy_profile.ipynb">Find cheap, clean hours</a><p>Price and CO₂ often fall together, most clearly in summer. The yearly CO₂ average is 14% below the Electricity Maps figure, and the gap is discussed openly.</p></li>
+    <li><a href="https://github.com/karthickrahul/energy-aware-maintenance/blob/main/notebooks/05_scheduler.ipynb">Plan the week</a><p>A solver places 23 jobs and one maintenance stop, then is tested on all 52 full weeks of 2024.</p></li>
+  </ol>
+</section>
+
+<section class="wrap block">
+  <h2>What is real and what is assumed</h2>
+  <ul class="dash">
+    <li><b>Real:</b> hourly Czech electricity prices and power generation for this week in 2024.</li>
+    <li><b>Calculated:</b> CO₂ per hour, from the power generated in Czechia by each source. Imports are ignored.</li>
+    <li><b>Simulated:</b> machine wear comes from NASA's simulated aircraft engines, used as a stand-in. One engine cycle counts as one running hour.</li>
+    <li><b>Assumed:</b> the jobs, their power, the working hours, and the EUR <span id="bcost"></span> breakdown cost.</li>
+    <li><b>Best case:</b> the planner knows all prices in advance, and grid fees and taxes are left out. During maintenance the machine is off, and the little power used for lights and tools counts as zero.</li>
+  </ul>
+  <details><summary>Hourly numbers as a table</summary><div class="tablewrap" id="table"></div></details>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div><h2>About</h2><p>A portfolio project by Karthickk Rahul Srinivasan, M.Sc. student of Industrial Engineering at VŠB-TU Ostrava.</p></div>
+  <div><h2>Code</h2><p><a href="https://github.com/karthickrahul/energy-aware-maintenance">Code and notebooks on GitHub</a></p></div>
+  <div><h2>Data</h2><p>ENTSO-E via <a href="https://doi.org/10.5281/zenodo.17866870">Zenodo</a> (CC BY 4.0, cleaned and combined with CO₂ factors from IPCC 2014 and Electricity Maps). Machine wear: NASA C-MAPSS.</p></div>
+</div></footer>
+<div id="tip" role="tooltip" hidden></div>
+<script src="data.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
