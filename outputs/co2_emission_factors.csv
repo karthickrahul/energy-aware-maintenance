@@ -1,0 +1,15 @@
+source,g_CO2_per_kWh,reference,share_of_2024_generation_%
+Nuclear,12.0,IPCC 2014,41.3
+Fossil Brown coal/Lignite,1052.75,"Electricity Maps, Czech coal 2024 (EU-ETS 2025, ENTSO-E 2024; IPCC 2014)",34.0
+Fossil Hard coal,820.0,IPCC 2014 (coal),0.9
+Fossil Coal-derived gas,820.0,"assumption: made from coal, IPCC 2014 coal",0.2
+Fossil Gas,490.0,IPCC 2014,5.0
+Fossil Oil,650.0,"UK POST 2006, via Electricity Maps",0.0
+Biomass,230.0,IPCC 2014,3.3
+Other renewable,230.0,"assumption: mostly biogas, IPCC 2014 biomass",3.5
+Solar,45.0,IPCC 2014 (Electricity Maps value),5.8
+Wind Onshore,11.0,IPCC 2014,1.0
+Hydro Run-of-river and poundage,24.0,IPCC 2014,1.5
+Hydro Water Reservoir,24.0,IPCC 2014,2.3
+Other,700.0,assumption: Electricity Maps 'unknown',0.9
+Waste,700.0,assumption: Electricity Maps 'unknown',0.3
