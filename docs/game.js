@@ -142,6 +142,8 @@ function place(tile, start) {
   return true;
 }
 function spotAt(x, y, grab, tile) {                   // screen position -> hour of the week
+  const under = document.elementFromPoint(x, y);
+  if (under && under.closest("#tray, .hud")) return null;
   for (const plot of document.querySelectorAll(".plot")) {
     const r = plot.getBoundingClientRect();
     if (y >= r.top && y <= r.bottom && x >= r.left - 20 && x <= r.right + 20) {
@@ -156,24 +158,46 @@ document.addEventListener("pointerdown", e => {
   if (!el || running || e.button) return;
   const tile = tiles.find(t => t.id === +el.dataset.tile), cell = document.querySelector(".lane").clientWidth / DAY;
   const r = el.getBoundingClientRect(), width = tile.hours * cell;
-  drag = { tile, x: e.clientX, y: e.clientY, grab: Math.min(1, (e.clientX - r.left) / r.width) * width, width, el: null, pointer: e.pointerId };
+  drag = { tile, source: el, x: e.clientX, y: e.clientY, grab: Math.min(1, (e.clientX - r.left) / r.width) * width, width, el: null, pointer: e.pointerId };
 });
 document.addEventListener("pointermove", e => {
   if (!drag || e.pointerId !== drag.pointer) return;
   if (!drag.el) {
     if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
-    selected = null; cursor = null; draw();
+    selected = null; cursor = null;
+    // keep the touched block on the page: phones stop following the finger if it is removed
+    document.querySelectorAll(".sel").forEach(x => x.classList.remove("sel"));
+    drag.source.classList.add("lifted");
     drag.el = tileButton(drag.tile);
     drag.el.classList.add("drag");
     drag.el.style.setProperty("--w", drag.width);
     document.body.append(drag.el);
+    requestAnimationFrame(edgeScroll);
   }
+  drag.px = e.clientX; drag.py = e.clientY;
+  moveDrag();
+});
+function moveDrag() {
+  const e = { clientX: drag.px, clientY: drag.py };
   drag.el.style.left = e.clientX - drag.grab + "px";
   drag.el.style.top = e.clientY - 21 + "px";
   document.querySelectorAll(".ghost").forEach(g => g.remove());
   const spot = spotAt(e.clientX, e.clientY, drag.grab, drag.tile), s = spot === null ? null : nearest(drag.tile, spot);
   if (s !== null) document.querySelectorAll(".lane")[Math.floor(s / DAY)].append(ghost(drag.tile, s));
-});
+}
+function edgeScroll() {                               // scroll the week when a block is held near the edge
+  if (!drag || !drag.el) return;
+  const board = $("board").getBoundingClientRect(), tray = $("tray"), top = Math.max(0, document.querySelector(".hud").getBoundingClientRect().bottom);
+  const bottom = getComputedStyle(tray).position === "sticky" ? Math.min(innerHeight, tray.getBoundingClientRect().top) : innerHeight;
+  const y = drag.py;
+  let step = 0;
+  if (y > top - 20 && y < top + 36 && board.top < top) step = -7;
+  if (y > bottom - 36 && y < bottom + 10 && board.bottom > bottom) step = 7;
+  if (!step) drag.edgeSince = null;                  // only after holding still there, not when passing through
+  else if (!drag.edgeSince) drag.edgeSince = performance.now();
+  if (step && performance.now() - drag.edgeSince > 350) { scrollBy({ top: step, behavior: "instant" }); moveDrag(); }
+  requestAnimationFrame(edgeScroll);
+}
 document.addEventListener("pointerup", e => {
   if (!drag || e.pointerId !== drag.pointer) return;
   const d = drag;
