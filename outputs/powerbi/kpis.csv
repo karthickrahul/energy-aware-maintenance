@@ -1,0 +1,15 @@
+kpi,value,unit,source_notebook,note
+"Electricity cost saving, 52 weeks",32.1,%,05_scheduler,"Best case: invented jobs, prices known in advance, grid fees and taxes left out"
+"CO2 saving, 52 weeks",9.8,%,05_scheduler,"Best case: invented jobs, prices known in advance, grid fees and taxes left out"
+"Electricity cost saved, 52 weeks",19725.6,EUR,05_scheduler,"Best case: invented jobs, prices known in advance, grid fees and taxes left out"
+"CO2 saved, 52 weeks",25304.8,kg,05_scheduler,"Best case: invented jobs, prices known in advance, grid fees and taxes left out"
+"Electricity cost saving, example week",41.9,%,05_scheduler,"Week of 24 June 2024. Best case: invented jobs, prices known in advance, grid fees and taxes left out"
+"CO2 saving, example week",14.6,%,05_scheduler,"Week of 24 June 2024. Best case: invented jobs, prices known in advance, grid fees and taxes left out"
+"Predictive vs best preventive, lowest saving",23.6,%,03_maintenance_cost,"Assumed example costs, simulated engines; breakdown cost 2x to 10x planned cost"
+"Predictive vs best preventive, highest saving",31.3,%,03_maintenance_cost,"Assumed example costs, simulated engines; breakdown cost 2x to 10x planned cost"
+"Prediction error (MAE), 100 test engines",13.4,cycles,02_rul_prediction,Simulated NASA engines (C-MAPSS FD001)
+"Prediction error (RMSE), 100 test engines",18.4,cycles,02_rul_prediction,Simulated NASA engines (C-MAPSS FD001)
+"Prediction error (MAE), true RUL 50 or less",9.8,cycles,02_rul_prediction,33 engines. Simulated NASA engines (C-MAPSS FD001)
+"Too optimistic, true RUL 50 or less",25.0,engines,02_rul_prediction,Out of 33 engines. Simulated NASA engines (C-MAPSS FD001)
+Average CO2 intensity 2024,423.9,g/kWh,04_energy_profile,Our calculation; imports ignored
+"Average CO2 intensity 2024, benchmark",492.8,g/kWh,04_energy_profile,"Electricity Maps figure, noted by the author, not recalculated"

@@ -1,0 +1,52 @@
+cost_ratio,strategy,cost_per_cycle_eur
+2.0,Predictive,54.09
+2.0,Preventive (best interval),70.78
+2.0,Run-to-failure,96.94
+2.5,Predictive,54.09
+2.5,Preventive (best interval),72.84
+2.5,Run-to-failure,121.18
+3.0,Predictive,54.09
+3.0,Preventive (best interval),74.21
+3.0,Run-to-failure,145.41
+3.5,Predictive,54.09
+3.5,Preventive (best interval),75.59
+3.5,Run-to-failure,169.65
+4.0,Predictive,54.09
+4.0,Preventive (best interval),76.9
+4.0,Run-to-failure,193.88
+4.5,Predictive,54.09
+4.5,Preventive (best interval),77.27
+4.5,Run-to-failure,218.12
+5.0,Predictive,54.09
+5.0,Preventive (best interval),77.65
+5.0,Run-to-failure,242.35
+5.5,Predictive,54.09
+5.5,Preventive (best interval),78.02
+5.5,Run-to-failure,266.59
+6.0,Predictive,54.09
+6.0,Preventive (best interval),78.39
+6.0,Run-to-failure,290.82
+6.5,Predictive,54.09
+6.5,Preventive (best interval),78.74
+6.5,Run-to-failure,315.06
+7.0,Predictive,54.09
+7.0,Preventive (best interval),78.74
+7.0,Run-to-failure,339.3
+7.5,Predictive,54.09
+7.5,Preventive (best interval),78.74
+7.5,Run-to-failure,363.53
+8.0,Predictive,54.09
+8.0,Preventive (best interval),78.74
+8.0,Run-to-failure,387.77
+8.5,Predictive,54.09
+8.5,Preventive (best interval),78.74
+8.5,Run-to-failure,412.0
+9.0,Predictive,54.09
+9.0,Preventive (best interval),78.74
+9.0,Run-to-failure,436.24
+9.5,Predictive,54.09
+9.5,Preventive (best interval),78.74
+9.5,Run-to-failure,460.47
+10.0,Predictive,54.09
+10.0,Preventive (best interval),78.74
+10.0,Run-to-failure,484.71
