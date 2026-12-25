@@ -7,3 +7,5 @@ data/processed/
 __pycache__/
 .ipynb_checkpoints/
 CLAUDE.md
+dashboard visuals/
+linkdin posts/
